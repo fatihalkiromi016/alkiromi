@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta name="description" content="Rahmat Fatih Alkiromi - Tech Enthusiast & Medical Student. Berfokus pada pengembangan web, manajemen server, dan otomasi bot.">
+    <meta name="keywords" content="Rahmat Fatih Alkiromi, Portofolio, Web Developer, Medical Student, Cloudflare">
+    <meta property="og:title" content="Portofolio | Rahmat Fatih Alkiromi" />
+    <meta property="og:description" content="Tech Enthusiast & Medical Student. Berfokus pada pengembangan web, manajemen server, dan otomasi bot." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://itsme.alkiromi.my.id" />
+    <meta property="og:site_name" content="Rahmat Fatih Alkiromi">
+    
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Portofolio | Rahmat Fatih Alkiromi</title>
+
+    <!-- CSS Dependencies (Masih menggunakan resource eksternal agar layout tidak pecah) -->
+    <link rel="stylesheet" href="css/all.css">
+    <link rel="stylesheet" href="css/swiper.css">
+    <link rel="stylesheet" href="css/odometer.css">
+    <link rel="stylesheet" href="css/animate.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .bg-benner-img-six::after {
+            content: url("https://files.ituaku.site/websites/themes/personal20/images/banner-six-shape.png");
+        }
+        .service-card-v2 .service-card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 55px;
+            min-height: 55px;
+            color: var(--color-primary);
+            font-size: 50px;
+            margin-bottom: 30px;
+        }
+        @media (min-width: 668px) {
+            .banner-four-main-wrapper .inner .title, .banner-six-main-wrapper .inner .title {
+                font-size: 80px;
+            }
+        }
+        @media (max-width: 668px) {
+            .my-skill-area-style-two .card-title {
+                text-align: center;
+            }
+        }
+        /* Custom Text Logo Style */
+        .text-logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--color-primary, #f5b301);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .text-logo span {
+            color: #fff;
+        }
+        
+        .ai-chat-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--color-primary, #f5b301);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .ai-chat-btn:hover {
+            transform: scale(1.1);
+        }
+        .ai-chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            height: 450px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        .ai-chat-header {
+            background: #222;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .ai-chat-header h4 { margin: 0; font-size: 16px; color: #fff; }
+        .ai-chat-close { cursor: pointer; color: #999; }
+        .ai-chat-body {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chat-bubble {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .ai-bubble { background: #333; color: #fff; align-self: flex-start; border-bottom-left-radius: 2px;}
+        .user-bubble { background: var(--color-primary, #f5b301); color: #000; align-self: flex-end; border-bottom-right-radius: 2px;}
+        .ai-chat-footer {
+            padding: 15px;
+            background: #222;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #333;
+        }
+        .ai-chat-footer input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #444;
+            background: #111;
+            color: #fff;
+            outline: none;
+        }
+        .ai-chat-footer button {
+            background: var(--color-primary, #f5b301);
+            color: #000;
+            border: none;
+            width: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .ai-chat-footer button:hover { background: #d49b00; }
+    </style>
+</head>
+
+<body class="color-primary-3rd">
+
+    <header class="tmp-header-area-start header-one header--sticky header--transparent">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="header-content">
+                        <div class="logo">
+                            <a href="#" class="text-logo">Rahmat<span>Fatih.</span></a>
+                        </div>
+                        <nav class="tmp-mainmenu-nav d-none d-xl-block">
+                            <ul class="tmp-mainmenu">
+                                <li><a href="#section_home" class="scroll">Home</a></li>
+                                <li><a href="#section_about" class="scroll">Tentang Saya</a></li>
+                                <li><a href="#section_services" class="scroll">Layanan</a></li>
+                                <li><a href="#section_expertise" class="scroll">Keahlian</a></li>
+                                <li><a href="#section_portfolios" class="scroll">Portofolio</a></li>
+                                <li><a href="#section_cta" class="scroll">Kontak</a></li>
+                                <li><a href="#section_galery" class="scroll">Galeri</a></li>
+                            </ul>
+                        </nav>
+                        <div class="tmp-header-right">
+                            <div class="social-share-wrapper d-none d-md-block">
+                                <div class="social-link">
+                                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                </div>
+                            </div>
+                            <div class="actions-area">
+                                <div class="tmp-side-collups-area d-none d-xl-block">
+                                    <button class="tmp-menu-bars tmp_button_active"><i class="fa-solid fa-bars-staggered"></i></button>
+                                </div>
+                                <div class="tmp-side-collups-area d-block d-xl-none">
+                                    <button class="tmp-menu-bars humberger_menu_active"><i class="fa-solid fa-bars-staggered"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="d-none d-xl-block">
+        <div class="tmp-sidebar-area tmp_side_bar">
+            <div class="inner">
+                <div class="top-area">
+                    <a href="#" class="text-logo">Rahmat<span>Fatih.</span></a>
+                    <div class="close-icon-area">
+                        <button class="tmp-round-action-btn close_side_menu_active">
+                            <i class="fa-solid fa-light fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="content-wrapper">
+                    <div class="image-area-feature">
+                        <a href="/">
+                            <!-- Placeholder Foto Sidebar -->
+                            <img src="https://placehold.co/400x400/1a1a1a/f5b301?text=Foto+Profil" alt="Rahmat Fatih Alkiromi">
+                        </a>
+                    </div>
+                    <h5 class="title mt--30">Logika pemrograman untuk efisiensi sistem.</h5>
+                    <p class="disc">Tech Enthusiast yang berfokus pada ekosistem web statis, manajemen server, dan otomasi alur kerja digital.</p>
+                    <div class="short-contact-area">
+                        <div class="single-contact">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div class="information tmp-link-animation">
+                                <span>Mail me</span>
+                                <a href="#" class="number">contact@alkiromi.my.id</a>
+                            </div>
+                        </div>
+                        <div class="single-contact">
+                            <i class="fa-solid fa-location-crosshairs"></i>
+                            <div class="information tmp-link-animation">
+                                <span>My Address</span>
+                                <span class="number">Indonesia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-wrapper mt--20">
+                        <span class="subtitle">Find with me</span>
+                        <div class="social-link">
+                            <a href="#"><i class="fa-brands fa-github"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="overlay_close_side_menu close_side_menu_active" href="javascript:void(0);"></a>
+    </div>
+
+    <div class="d-block d-xl-none">
+        <div class="tmp-popup-mobile-menu">
+            <div class="inner">
+                <div class="header-top">
+                    <div class="logo">
+                        <a href="#" class="text-logo">Rahmat<span>Fatih.</span></a>
+                    </div>
+                    <div class="close-menu">
+                        <button class="close-button tmp-round-action-btn">
+                            <i class="fa-solid fa-light fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+                <ul class="tmp-mainmenu">
+                    <li><a href="#section_home" class="scroll close-after">Home</a></li>
+                    <li><a href="#section_about" class="scroll close-after">Tentang Saya</a></li>
+                    <li><a href="#section_services" class="scroll close-after">Layanan</a></li>
+                    <li><a href="#section_expertise" class="scroll close-after">Keahlian</a></li>
+                    <li><a href="#section_portfolios" class="scroll close-after">Portofolio</a></li>
+                    <li><a href="#section_cta" class="scroll close-after">Kontak</a></li>
+                </ul>
+                <div class="social-wrapper mt--40">
+                    <span class="subtitle">Find with me</span>
+                    <div class="social-link">
+                        <a href="#"><i class="fa-brands fa-github"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="rpp-banner-six-area as-section" id="section_home">
+        <div class="container">
+            <div class="banner-six-main-wrapper">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 order-lg-2">
+                        <div class="banner-right-content">
+                            <div class="bg-benner-img-six">
+                                <!-- Placeholder Foto Utama Hero -->
+                                <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="https://placehold.co/600x800/1a1a1a/f5b301?text=Foto+Utama" alt="Rahmat Fatih Alkiromi" style="border-radius: 20px;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 order-lg-1">
+                        <div class="inner">
+                            <span class="sub-title tmp-scroll-trigger tmp-fade-in animation-order-1">Tech Enthusiast & Medical Student</span>
+                            <h1 class="title tmp-scroll-trigger tmp-fade-in animation-order-2">Rahmat Fatih Alkiromi</h1>
+                            
+                            <!-- Motto / Quote Baru -->
+                            <p class="description tmp-scroll-trigger tmp-fade-in animation-order-3" style="font-weight: 600; font-style: italic; color: var(--color-primary, #f5b301); font-size: 1.1rem; margin-bottom: 10px;">
+                                "Mengotomatisasi kerumitan hari ini, merancang efisiensi untuk masa depan."
+                            </p>
+
+                            <p class="description tmp-scroll-trigger tmp-fade-in animation-order-3">Menggabungkan logika pemrograman dengan efisiensi sistem. Terbiasa merancang arsitektur server, mengelola DNS mandiri, hingga mengeksekusi deployment kode dengan alur CI/CD modern.</p>
+                            <div class="button-area-banner-three tmp-scroll-trigger tmp-fade-in animation-order-4">
+                                <a class="tmp-btn hover-icon-reverse radius-round" href="#section_about">
+                                    <span class="icon-reverse-wrapper">
+                                        <span class="btn-text">Kenal Lebih Lanjut</span>
+                                        <span class="btn-icon"><i class="fa-solid fa-regular fa-arrow-right"></i></span>
+                                        <span class="btn-icon"><i class="fa-solid fa-regular fa-arrow-right"></i></span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-left-shape">
+            <img src="https://files.ituaku.site/websites/themes/personal20/images/bg-six-shape-left-side.png" alt="shape">
+        </div>
+    </div>
+
+    <section class="testimonial-area tmp-section-gapTop as-section" id="">
+        <div class="container">
+            <div class="section-head mb--50">
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Jelajahi Profil Saya</h2>
+            </div>
+            <div class="row g-5">
+                <div class="button-area-banner-three tmp-scroll-trigger tmp-fade-in animation-order-3" style="text-align: center;">
+                    <a class="tmp-btn hover-icon-reverse radius-round" href="#" target="_blank">
+                        <span class="icon-reverse-wrapper">
+                            <span class="btn-text">Unduh CV (PDF)</span>
+                            <span class="btn-icon"><i class="fa-solid fa-download"></i></span>
+                            <span class="btn-icon"><i class="fa-solid fa-download"></i></span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOTTO 2: Di Atas About Me (Dipindah ke atas) -->
+    <div class="tmp-about-content tmp-section-gapTop as-section" style="padding-bottom: 20px;">
+        <div class="container">
+            <div class="text-para-doc-wrap tmp-scroll-trigger tmp-fade-in animation-order-1" style="text-align: center;">
+                <h2 class="text-para-documents inv-title-animation-wrap" style="font-size: 34px; line-height: 1.4;">
+                    Menjembatani dua dunia: Merawat <span style="color: var(--color-primary);">Pasien</span> & Mengelola <span style="color: var(--color-primary);">Sistem.</span>
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- TENTANG SAYA -->
+    <section class="about-us-area" id="section_about" style="padding-top: 30px;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-us-left-content-wrap bg-vactor-one">
+                        <div class="years-of-experience-card tmp-scroll-trigger tmp-fade-in animation-order-1">
+                            <h2 class="counter card-title"><span class="odometer" data-count="2">0</span>+</h2>
+                            <p class="card-para">Years of ngoprek</p>
+                        </div>
+                        <div class="design-card tmp-scroll-trigger tmp-fade-in animation-order-2">
+                            <div class="design-card-img">
+                                <div class="icon"><i class="fa-solid fa-desktop"></i></div>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-title">Cloudflare Ecosystem</h3>
+                                <p class="card-para">Pages, Workers, & DNS</p> 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-us-right-content-wrap">
+                        <div class="section-head text-align-left mb--50">
+                            <div class="section-sub-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                <span class="subtitle">About Me</span>
+                            </div>
+                            <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Tentang Saya</h2>
+                            <p class="description tmp-scroll-trigger tmp-fade-in animation-order-3">Meskipun menempuh pendidikan di bidang medis, saya memiliki ketertarikan mendalam dan jam terbang yang tinggi di dunia teknologi. Bagi saya, produktivitas adalah tentang bagaimana kita memanfaatkan teknologi untuk mengotomatisasi solusi sehari-hari.</p>
+                        </div>
+                        <div class="about-us-section-card row g-5">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-12">
+                                <div class="about-us-card tmponhover tmp-scroll-trigger tmp-fade-in animation-order-4">
+                                    <div class="card-head">
+                                        <div class="logo-img">
+                                            <i class="fa-solid fa-stethoscope" style="font-size: 30px; color: var(--color-primary);"></i>
+                                        </div>
+                                        <h3 class="card-title">Medical Student</h3>
+                                    </div>
+                                    <p class="card-para">Angkatan 2025</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-12">
+                                <div class="about-us-card tmponhover tmp-scroll-trigger tmp-fade-in animation-order-5">
+                                    <div class="card-head">
+                                        <div class="logo-img">
+                                            <i class="fa-solid fa-code-branch" style="font-size: 30px; color: var(--color-primary);"></i>
+                                        </div>
+                                        <h3 class="card-title">Tech Enthusiast</h3>
+                                    </div>
+                                    <p class="card-para">Web & Server Architecture</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MOTTO 1: Di Atas Layanan (Dipindah ke bawah About) -->
+    <div class="tmp-about-content tmp-section-gapTop as-section" style="padding-bottom: 20px;">
+        <div class="container">
+            <div class="text-para-doc-wrap tmp-scroll-trigger tmp-fade-in animation-order-1" style="text-align: center;">
+                <h2 class="text-para-documents inv-title-animation-wrap" style="font-size: 34px; line-height: 1.4;">
+                    Infrastruktur digital yang <span style="color: var(--color-primary);">Efisien</span> dimulai dari <span style="color: var(--color-primary);">Arsitektur</span> yang tepat.
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAYANAN TERSEDIA -->
+    <section class="latest-service-area tmp-section-gapTop as-section" id="section_services" style="padding-top: 30px;">
+        <div class="container">
+            <div class="section-head mb--60">
+                <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                    <span class="subtitle">Layanan Tersedia</span>
+                </div>
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Kolaborasi & Solusi Digital</h2>
+                <p class="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3">Saya terbuka untuk kolaborasi, freelance project, maupun konsultasi di bidang:</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="service-card-v2 tmponhover tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <h2 class="service-card-num"><span>1.</span>Web Development & Deployment</h2>
+                    </div>
+                    <div class="service-card-v2 tmponhover tmp-scroll-trigger tmp-fade-in animation-order-2">
+                        <h2 class="service-card-num"><span>2.</span>Server Architecture & DNS Routing</h2>
+                    </div>
+                    <div class="service-card-v2 tmponhover tmp-scroll-trigger tmp-fade-in animation-order-3">
+                        <h2 class="service-card-num"><span>3.</span>Bot Telegram Automation</h2>
+                    </div>
+                    <div class="service-card-v2 tmponhover tmp-scroll-trigger tmp-fade-in animation-order-4">
+                        <h2 class="service-card-num"><span>4.</span>IT Consulting & Mentoring</h2>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="service-card-user-image">
+                        <!-- Placeholder Gambar Layanan -->
+                        <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="https://placehold.co/600x700/1a1a1a/f5b301?text=Foto+Layanan" alt="Layanan Rahmat Fatih Alkiromi" style="border-radius: 20px; width: 100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="my-skill-area-style-two plr--120 plr_lg--30 plr_md--30 plr_sm--30 plr_mobile--15 mt--70 tmp-section-gapTop" id="section_expertise">
+        <div class="tpm-custom-box-bg">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xxl-6 col-lg-12 col-md-12">
+                        <div class="my-skill-area-left-content-wrap">
+                            <div class="section-head text-align-left">
+                                <div class="section-sub-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                    <span class="subtitle">My Expertise</span>
+                                </div>
+                                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Spesialisasi & Keahlian</h2>
+                                <p class="description tmp-scroll-trigger tmp-fade-in animation-order-3">Fokus pada penyediaan infrastruktur digital yang efisien, aman, dan tanpa biaya berlebihan melalui pendekatan open-source dan modern stack.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-6 col-lg-12 col-md-12">
+                        <div class="my-skill-card-style-two row">
+                            <div class="col-lg-6 col-md-6 col-12">
+                                <div class="my-skill-card tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                    <div class="card-icon"><i class="fa-brands fa-git-alt"></i></div>
+                                    <h3 class="card-title">Git CI/CD Pipeline</h3>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-12">
+                                <div class="my-skill-card tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                    <div class="card-icon"><i class="fa-solid fa-cloud"></i></div>
+                                    <h3 class="card-title">Cloudflare DNS</h3>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-12">
+                                <div class="my-skill-card tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                    <div class="card-icon"><i class="fa-brands fa-html5"></i></div>
+                                    <h3 class="card-title">Frontend Basics</h3>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-12">
+                                <div class="my-skill-card tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                    <div class="card-icon"><i class="fa-brands fa-linux"></i></div>
+                                    <h3 class="card-title">Linux & Networking</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="education-experience tmp-section-gapTop" id="section_certifications">
+        <div class="container">
+            <div class="experiences-wrapper v2">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="experiences-wrap-right-content">
+                            <!-- Placeholder Gambar Sertifikat -->
+                            <img class="tmp-scroll-trigger tmp-zoom-in animation-order-1" src="https://placehold.co/600x800/1a1a1a/f5b301?text=Foto+Aktivitas" alt="Rahmat Fatih Alkiromi" style="border-radius: 20px;">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="experiences-wrap-left-content">
+                            <h2 class="custom-title mb-32 tmp-scroll-trigger tmp-fade-in animation-order-1">Sertifikasi Pribadi</h2>
+                            
+                            <div class="experience-content tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                <p class="ex-subtitle">Kesehatan & Medis</p>
+                                <h2 class="ex-name">Basic Life Support (BLS) Training</h2>
+                                <h3 class="ex-title">2025</h3>
+                                <p class="ex-para">Pelatihan penanganan medis dasar dan kegawatdaruratan.</p>
+                            </div>
+                            
+                            <div class="experience-content tmp-scroll-trigger tmp-fade-in animation-order-2">
+                                <p class="ex-subtitle">Teknologi Informasi</p>
+                                <h2 class="ex-name">Cloudflare Zero Trust Architecture</h2>
+                                <h3 class="ex-title">2024</h3>
+                                <p class="ex-para">Pemahaman implementasi keamanan jaringan dan pengelolaan akses server modern.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-area tmp-section-gapTop as-section">
+        <div class="container">
+            <div class="section-head mb--50">
+                <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                    <span class="subtitle">My Familiar Tools</span>
+                </div>
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Tools yang Dikuasai</h2>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="service-card-v2 tmp-scroll-trigger tmp-fade-in animation-order-1 tmp-link-animation text-center" style="background: #1a1a1a; border: 1px solid #333;">
+                        <i class="fa-brands fa-git-alt" style="font-size: 80px; color: #f34f29;"></i>
+                        <h4 class="mt-4" style="color: #fff;">Git / GitHub</h4>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="service-card-v2 tmp-scroll-trigger tmp-fade-in animation-order-2 tmp-link-animation text-center" style="background: #1a1a1a; border: 1px solid #333;">
+                        <i class="fa-solid fa-cloud" style="font-size: 80px; color: #f5b301;"></i>
+                        <h4 class="mt-4" style="color: #fff;">Cloudflare</h4>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="service-card-v2 tmp-scroll-trigger tmp-fade-in animation-order-3 tmp-link-animation text-center" style="background: #1a1a1a; border: 1px solid #333;">
+                        <i class="fa-brands fa-telegram" style="font-size: 80px; color: #26A5E4;"></i>
+                        <h4 class="mt-4" style="color: #fff;">Bot API</h4>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="service-card-v2 tmp-scroll-trigger tmp-fade-in animation-order-4 tmp-link-animation text-center" style="background: #1a1a1a; border: 1px solid #333;">
+                        <i class="fa-brands fa-linux" style="font-size: 80px; color: #fff;"></i>
+                        <h4 class="mt-4" style="color: #fff;">Linux / Debian</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="latest-portfolio-area custom-column-grid tmp-section-gapTop" id="section_portfolios">
+        <div class="container">
+            <div class="header-top-inner">
+                <div class="section-head text-align-left">
+                    <div class="section-sub-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <span class="subtitle">Latest Projects</span>
+                    </div>
+                    <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Portofolio & Eksperimen</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="latest-portfolio-card-style-two tmponhover tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <div class="portfoli-card-img">
+                            <div class="img-box v2">
+                                <a href="#">
+                                    <!-- Placeholder Project 1 -->
+                                    <img class="img-primary hidden-on-mobile" src="https://placehold.co/600x400/222/f5b301?text=Project+Web+Portofolio" alt="Web Project">
+                                    <img class="img-secondary" src="https://placehold.co/600x400/222/f5b301?text=Project+Web+Portofolio" alt="Web Project">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portfolio-card-content-wrap">
+                            <div class="content-left">
+                                <h3 class="portfolio-card-title"><a href="#">Setup Web Portofolio CI/CD</a></h3>
+                                <div class="discription-area tmp-scroll-trigger tmp-fade-in animation-order-3">
+                                    <p class="description"><span>Stack:</span> HTML, CSS, GitHub, Cloudflare Pages.<br><span>Hasil:</span> Deployment instan berbasis git-push tanpa hosting berbayar.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="latest-portfolio-card-style-two tmponhover tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <div class="portfoli-card-img">
+                            <div class="img-box v2">
+                                <a href="#">
+                                    <!-- Placeholder Project 2 -->
+                                    <img class="img-primary hidden-on-mobile" src="https://placehold.co/600x400/222/f5b301?text=Bot+Telegram+Medis" alt="Bot Project">
+                                    <img class="img-secondary" src="https://placehold.co/600x400/222/f5b301?text=Bot+Telegram+Medis" alt="Bot Project">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="portfolio-card-content-wrap">
+                            <div class="content-left">
+                                <h3 class="portfolio-card-title"><a href="#">Pengembangan Bot Telegram Medis</a></h3>
+                                <div class="discription-area tmp-scroll-trigger tmp-fade-in animation-order-3">
+                                    <p class="description"><span>Platform:</span> Cloudflare Workers, Telegram API.<br><span>Dampak:</span> Mempermudah akses informasi secara otomatis 24/7.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tmp-portfolio-area tmp-section-gapTop" id="section_galery">
+        <div class="container">
+            <div class="section-head mb--60">
+                <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                    <span class="subtitle">Galeri Foto</span>
+                </div>
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Dokumentasi & Kegiatan</h2>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="tmp-portfolio tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <img src="https://placehold.co/600x400/222/f5b301?text=Aktivitas+Medis+1" alt="Galeri 1" style="width: 100%; border-radius: 10px;">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="tmp-portfolio tmp-scroll-trigger tmp-fade-in animation-order-2">
+                        <img src="https://placehold.co/600x400/222/f5b301?text=Kegiatan+IT+1" alt="Galeri 2" style="width: 100%; border-radius: 10px;">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="tmp-portfolio tmp-scroll-trigger tmp-fade-in animation-order-3">
+                        <img src="https://placehold.co/600x400/222/f5b301?text=Aktivitas+Medis+2" alt="Galeri 3" style="width: 100%; border-radius: 10px;">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="tmp-portfolio tmp-scroll-trigger tmp-fade-in animation-order-4">
+                        <img src="https://placehold.co/600x400/222/f5b301?text=Setup+Homelab" alt="Galeri 4" style="width: 100%; border-radius: 10px;">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="tmp-portfolio tmp-scroll-trigger tmp-fade-in animation-order-5">
+                        <img src="https://placehold.co/600x400/222/f5b301?text=Aktivitas+Medis+3" alt="Galeri 5" style="width: 100%; border-radius: 10px;">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="tmp-portfolio tmp-scroll-trigger tmp-fade-in animation-order-6">
+                        <img src="https://placehold.co/600x400/222/f5b301?text=Kegiatan+IT+2" alt="Galeri 6" style="width: 100%; border-radius: 10px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial-area tmp-section-gapTop as-section" id="section_cta">
+        <div class="container">
+            <div class="section-head mb--50">
+                <div class="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                    <span class="subtitle">Tertarik untuk kolaborasi atau diskusi teknologi?</span>
+                </div>
+                <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">Mari Terhubung</h2>
+            </div>
+            <div class="row g-5">
+                <div class="button-area-banner-three tmp-scroll-trigger tmp-fade-in animation-order-3" style="text-align: center;">
+                    <a class="tmp-btn hover-icon-reverse radius-round" href="#">
+                        <span class="icon-reverse-wrapper">
+                            <span class="btn-text">Kirim Email</span>
+                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-area footer-style-one-wrapper tmp-section-gap" style="margin-top: 50px">
+        <div class="container">
+            <div class="footer-main footer-style-one">
+                <div class="row g-5">
+                    
+                    <div class="col-lg-5 col-md-6">
+                        <div class="single-footer-wrapper border-right mr--20">
+                            <div class="logo mb-4">
+                                <a href="#" class="text-logo" style="font-size: 30px;">Rahmat<span>Fatih.</span></a>
+                            </div>
+                            <p class="description" style="color: #999;">Tech Enthusiast, Medical Student, dan penggerak infrastruktur digital mandiri dengan sistem otomasi tinggi.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="single-footer-wrapper quick-link-wrap">
+                            <h5 class="ft-title" style="color: #fff; margin-bottom: 20px;">Quick Link</h5>
+                            <ul class="ft-link tmp-link-animation" style="list-style: none; padding: 0;">
+                                <li style="margin-bottom: 10px;"><a href="#section_home" class="scroll" style="color: #999; text-decoration: none;">Home</a></li>
+                                <li style="margin-bottom: 10px;"><a href="#section_about" class="scroll" style="color: #999; text-decoration: none;">Tentang Saya</a></li>
+                                <li style="margin-bottom: 10px;"><a href="#section_services" class="scroll" style="color: #999; text-decoration: none;">Layanan</a></li>
+                                <li style="margin-bottom: 10px;"><a href="#section_expertise" class="scroll" style="color: #999; text-decoration: none;">Keahlian & Sertifikasi</a></li>
+                                <li style="margin-bottom: 10px;"><a href="#section_portfolios" class="scroll" style="color: #999; text-decoration: none;">Portofolio & Galeri</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6">
+                        <div class="single-footer-wrapper contact-wrap">
+                            <h5 class="ft-title" style="color: #fff; margin-bottom: 20px;">Contact</h5>
+                            <ul class="ft-link tmp-link-animation" style="list-style: none; padding: 0;">
+                                <li style="color: #999; margin-bottom: 10px;"><i class="fa-solid fa-envelope" style="margin-right: 10px; color: var(--color-primary);"></i>contact@alkiromi.my.id</li>
+                                <li style="color: #999; margin-bottom: 10px;"><i class="fa-solid fa-location-dot" style="margin-right: 10px; color: var(--color-primary);"></i>Indonesia</li>
+                            </ul>
+                            <div class="social-link footer mt-4 d-flex gap-3">
+                                <a href="#" style="color: #fff; font-size: 20px;"><i class="fa-brands fa-github"></i></a>
+                                <a href="#" style="color: #fff; font-size: 20px;"><i class="fa-brands fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Jendela Chat -->
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <h4><i class="fa-solid fa-sparkles" style="color: var(--color-primary);"></i> Asisten AI Rahmat</h4>
+            <i class="fa-solid fa-xmark ai-chat-close" onclick="toggleChat()"></i>
+        </div>
+        <div class="ai-chat-body" id="chatBody">
+            <div class="chat-bubble ai-bubble">
+                Halo! Saya AI asisten di web ini. Ada yang mau ditanyain soal Rahmat Fatih Alkiromi, project-nya, atau keahliannya?
+            </div>
+        </div>
+        <div class="ai-chat-footer">
+            <input type="text" id="chatInput" placeholder="Ketik pertanyaan..." onkeypress="handleEnter(event)">
+            <button onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div class="copyright-area-one">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="main-wrapper justify-content-center">
+                        <p class="copy-right-para">© 2026 Rahmat Fatih Alkiromi | All Rights Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scrollToTop" style="display: block; z-index: 1000; cursor: pointer;">
+        <div class="arrowUp">
+            <!-- Ikon panah dihapus agar polos -->
+        </div>
+        <div class="water" style="transform: translate(0px, 87%);">
+            <svg viewBox="0 0 560 20" class="water_wave water_wave_back">
+                <use xlink:href="#wave"></use>
+            </svg>
+            <svg viewBox="0 0 560 20" class="water_wave water_wave_front">
+                <use xlink:href="#wave"></use>
+            </svg>
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 20" style="display: none;">
+                <symbol id="wave">
+                    <path d="M420,20c21.5-0.4,38.8-2.5,51.1-4.5c13.4-2.2,26.5-5.2,27.3-5.4C514,6.5,518,4.7,528.5,2.7c7.1-1.3,17.9-2.8,31.5-2.7c0,0,0,0,0,0v20H420z" fill="#"></path>
+                    <path d="M420,20c-21.5-0.4-38.8-2.5-51.1-4.5c-13.4-2.2-26.5-5.2-27.3-5.4C326,6.5,322,4.7,311.5,2.7C304.3,1.4,293.6-0.1,280,0c0,0,0,0,0,0v20H420z" fill="#"></path>
+                    <path d="M140,20c21.5-0.4,38.8-2.5,51.1-4.5c13.4-2.2,26.5-5.2,27.3-5.4C234,6.5,238,4.7,248.5,2.7c7.1-1.3,17.9-2.8,31.5-2.7c0,0,0,0,0,0v20H140z" fill="#"></path>
+                    <path d="M140,20c-21.5-0.4-38.8-2.5-51.1-4.5c-13.4-2.2-26.5-5.2-27.3-5.4C46,6.5,42,4.7,31.5,2.7C24.3,1.4,13.6-0.1,0,0c0,0,0,0,0,0l0,20H140z" fill="#"></path>
+                </symbol>
+            </svg>
+        </div>
+    </div>
+
+    <!-- JS Dependencies (Eksternal script dijaga agar interaksi JS/Animasi tetap hidup) -->
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery-ui.min.js"></script>
+    <script src="js/waypoints.min.js"></script>
+    <script src="js/odometer.js"></script>
+    <script src="js/appear.js"></script>
+    <script src="js/jquery-one-page-nav.js"></script>
+    <script src="js/swiper.js"></script>
+    <script src="js/gsap.js"></script>
+    <script src="js/splittext.js"></script>
+    <script src="js/scrolltigger.js"></script>
+    <script src="js/scrolltoplugins.js"></script>
+    <script src="js/smoothscroll.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/waw.js"></script>
+    <script src="js/isotop.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/backtop.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // Override tombol air jadi tombol Chatbot
+        $(document).ready(function() {
+            setTimeout(function() {
+                $('.scrollToTop').off('click').on('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleChat();
+                });
+            }, 500); // Tunggu sampai script tema beres jalan, baru kita bajak tombolnya
+        });
+
+        // Logika Navigasi Halus
+        $(".scroll").on("click", function(event){
+            event.preventDefault();
+            if($(this).hasClass('close-after')){
+                $(this).closest('.tmp-popup-mobile-menu').removeClass('active');
+            }
+            $('html,body').animate({
+                scrollTop: $(this.hash).offset().top - 0}, 1100);
+        });
+
+        // Logika Buka Tutup Chat
+        function toggleChat() {
+            const chatWindow = document.getElementById('aiChatWindow');
+            chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleEnter(e) {
+            if(e.key === 'Enter') sendChatMessage();
+        }
+
+        async function sendChatMessage() {
+            const inputEl = document.getElementById('chatInput');
+            const userText = inputEl.value;
+            if(!userText.trim()) return;
+
+            const chatBody = document.getElementById('chatBody');
+            
+            // Tambahkan bubble user
+            chatBody.innerHTML += `<div class="chat-bubble user-bubble">${userText}</div>`;
+            inputEl.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // Tambahkan bubble loading AI
+            const loadingId = 'loading-' + Date.now();
+            chatBody.innerHTML += `<div class="chat-bubble ai-bubble" id="${loadingId}">Mikir dulu bentar... (Groq AI)</div>`;
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            /* 
+               PENTING: Di sini KITA TIDAK LAGI menaruh API KEY.
+               Kita tembak ke alamat Cloudflare Worker yang bakal lo bikin (misal api.alkiromi.my.id/chat)
+               Ubah URL di bawah ini dengan link Worker lo nanti!
+            */
+            const workerApiUrl = `https://api-groq.alkiromi.workers.dev/`; 
+
+            const payload = {
+                message: userText
+            };
+
+            try {
+                const response = await fetch(workerApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                
+                // Hapus tulisan loading
+                document.getElementById(loadingId).remove();
+
+                if(result.reply) {
+                    chatBody.innerHTML += `<div class="chat-bubble ai-bubble">${result.reply.replace(/\n/g, '<br>')}</div>`;
+                } else {
+                    chatBody.innerHTML += `<div class="chat-bubble ai-bubble">Maaf, jaringan saraf saya lagi error.</div>`;
+                }
+            } catch (error) {
+                document.getElementById(loadingId).remove();
+                chatBody.innerHTML += `<div class="chat-bubble ai-bubble">Ups, koneksi AI terputus. Pastikan link URL Worker di script sudah benar.</div>`;
+            }
+            
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+    </script>
+</body>
+</html>
